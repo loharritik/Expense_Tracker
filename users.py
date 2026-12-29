@@ -5,7 +5,7 @@ from pydantic import BaseModel, EmailStr, Field
 from database import get_db
 from auth import create_token
 
-router = APIRouter()
+router = APIRouter(tags=["Auth"])
 
 
 class Register(BaseModel):
