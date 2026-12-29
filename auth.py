@@ -1,9 +1,27 @@
+import os
+import secrets
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 import jwt
 from fastapi import Depends, HTTPException
 from fastapi.security import HTTPBearer
 
-SECRET = "change-this-to-a-long-random-secret-key-123"
+
+def _load_secret() -> str:
+    env_secret = os.getenv("JWT_SECRET")
+    if env_secret:
+        return env_secret
+    secret_file = Path(__file__).resolve().parent / ".jwt_secret"
+    if secret_file.exists():
+        stored = secret_file.read_text(encoding="utf-8").strip()
+        if stored:
+            return stored
+    key = secrets.token_urlsafe(32)
+    secret_file.write_text(key, encoding="utf-8")
+    return key
+
+
+SECRET = _load_secret()
 bearer = HTTPBearer()
 
 

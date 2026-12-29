@@ -110,5 +110,5 @@ cd Expense_Tracker
 
 ## Notes
 
-- **Security:** `auth.py` currently uses a placeholder `SECRET` for local development; replace it with a strong secret (preferably from an environment variable) before deploying anywhere.
+- **Security:** `auth.py` loads `JWT_SECRET` from the environment; if unset, it generates and stores a random key locally in `.jwt_secret` (git-ignored) so no secret is committed to GitHub.
 - **Local database:** `expenses.db` is git-ignored. Delete it locally if you want a fresh database reset.
