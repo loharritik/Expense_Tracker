@@ -8,15 +8,15 @@ A team-built REST API for tracking personal expenses, built with **FastAPI**, **
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | User registration | `POST /register` | `users.py` | Ritek | `ritek` | Done |
 | 2 | User login | `POST /login` | `users.py` | Ritek | `ritek` | Done |
-| 3 | Add daily expenses | `POST /expenses` | `expenses.py` | Prabhavati | `prabhavati` | Stub |
-| 4 | View all expenses | `GET /expenses` | `manage.py` | Sidhhart | `sidhhart` | Stub |
-| 4 | Filter by category | `GET /expenses?category=Food` | `manage.py` | Sidhhart | `sidhhart` | Stub |
-| 4 | Update an expense | `PUT /expenses/{expense_id}` | `manage.py` | Sidhhart | `sidhhart` | Stub |
-| 5 | Delete an expense | `DELETE /expenses/{expense_id}` | `expenses.py` | Prabhavati | `prabhavati` | Stub |
-| 6 | Total expenses | `GET /expenses/total` | `reports.py` | Safiya | `safiya` | Stub |
-| 7 | Expense history | `GET /expenses/history` | `reports.py` | Safiya | `safiya` | Stub |
-| 8 | Expense analytics | `GET /expenses/analytics` | `insights.py` | Krunal | `krunal` | Stub |
-| 9 | Admin dashboard | `GET /admin/dashboard` | `insights.py` | Krunal | `krunal` | Stub |
+| 3 | Add daily expenses | `POST /expenses` | `expenses.py` | Prabhavati | `prabhavati` | Done |
+| 4 | View all expenses | `GET /expenses` | `manage.py` | Sidhhart | `sidhhart` | Done |
+| 4 | Filter by category | `GET /expenses?category=Food` | `manage.py` | Sidhhart | `sidhhart` | Done |
+| 4 | Update an expense | `PUT /expenses/{expense_id}` | `manage.py` | Sidhhart | `sidhhart` | Done |
+| 5 | Delete an expense | `DELETE /expenses/{expense_id}` | `expenses.py` | Prabhavati | `prabhavati` | Done |
+| 6 | Total expenses | `GET /expenses/total` | `reports.py` | Safiya | `safiya` | Done |
+| 7 | Expense history | `GET /expenses/history` | `reports.py` | Safiya | `safiya` | Done |
+| 8 | Expense analytics | `GET /expenses/analytics` | `insights.py` | Krunal | `krunal` | Done |
+| 9 | Admin dashboard | `GET /admin/dashboard` | `insights.py` | Krunal | `krunal` | Done |
 
 Allowed expense categories: `Food`, `Travel`, `Shopping`, `Education`, `Entertainment`.
 
@@ -26,11 +26,11 @@ Allowed expense categories: `Food`, `Travel`, `Shopping`, `Education`, `Entertai
 .
 ├── auth.py            # JWT token creation and Bearer auth dependency
 ├── database.py        # SQLite connection (expenses.db) and table setup
-├── expenses.py        # Prabhavati's routes (stub)
-├── insights.py        # Krunal's routes (stub)
+├── expenses.py        # Prabhavati's routes: POST /expenses, DELETE /expenses/{id}
+├── insights.py        # Krunal's routes: GET /expenses/analytics, GET /admin/dashboard
 ├── main.py            # FastAPI app entry point (registers all routers)
-├── manage.py          # Sidhhart's routes (stub)
-├── reports.py         # Safiya's routes (stub)
+├── manage.py          # Sidhhart's routes: GET /expenses, PUT /expenses/{id}
+├── reports.py         # Safiya's routes: GET /expenses/total, GET /expenses/history
 ├── requirements.txt   # Python dependencies
 ├── users.py           # Ritek's routes: POST /register, POST /login (Auth tag)
 ├── .gitignore         # Ignores .venv/, __pycache__/, and expenses.db

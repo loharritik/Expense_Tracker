@@ -22,7 +22,7 @@ def _load_secret() -> str:
 
 
 SECRET = _load_secret()
-bearer = HTTPBearer()
+bearer = HTTPBearer(auto_error=False)
 
 
 def create_token(user_id):
@@ -31,8 +31,15 @@ def create_token(user_id):
 
 
 def current_user(cred=Depends(bearer)):
+    if cred is None:
+        raise HTTPException(
+            401,
+            "Missing login token. Please log in and click Authorize first.",
+        )
     try:
         data = jwt.decode(cred.credentials, SECRET, algorithms=["HS256"])
+    except jwt.ExpiredSignatureError:
+        raise HTTPException(401, "Your session has expired. Please log in again.")
     except jwt.InvalidTokenError:
-        raise HTTPException(401, "Invalid or expired token")
+        raise HTTPException(401, "Invalid token. Please log in again.")
     return int(data["sub"])
